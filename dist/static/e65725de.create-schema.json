@@ -1,0 +1,210 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "name",
+        "type": "string",
+        "title": "Dress name"
+      },
+      {
+        "rows": 3,
+        "name": "description",
+        "type": "text",
+        "title": "Description / Material"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "price",
+        "type": "number"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "⬜ White (Oxalá)",
+              "value": "white"
+            },
+            {
+              "title": "🔴 Red (Xangó)",
+              "value": "red"
+            },
+            {
+              "title": "⬛ Black (Exú)",
+              "value": "black"
+            },
+            {
+              "title": "🔵 Blue (Iemanjá)",
+              "value": "blue"
+            },
+            {
+              "title": "🟡 Yellow (Oxum)",
+              "value": "yellow"
+            },
+            {
+              "title": "🟢 Green (Oxóssi)",
+              "value": "green"
+            },
+            {
+              "title": "🌈 Other",
+              "value": "other"
+            }
+          ],
+          "layout": "radio"
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "white",
+                  "red",
+                  "black",
+                  "blue",
+                  "yellow",
+                  "green",
+                  "other"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "color",
+        "type": "string",
+        "title": "Main color"
+      },
+      {
+        "options": {
+          "list": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL",
+            "One size"
+          ],
+          "layout": "grid"
+        },
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "sizes",
+        "type": "array",
+        "title": "Available sizes"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "image",
+        "type": "image",
+        "title": "Dress photo"
+      },
+      {
+        "description": "e.g. Oxalá, Xangó, Iemanjá...",
+        "name": "orixa",
+        "type": "string",
+        "title": "Orixá / Entity"
+      },
+      {
+        "initialValue": true,
+        "description": "Deactivate to hide the dress without deleting it",
+        "name": "active",
+        "type": "boolean",
+        "title": "Visible in store?"
+      }
+    ],
+    "name": "product",
+    "type": "document",
+    "title": "Dress"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Full number with country code, e.g. 5491112345678",
+        "name": "whatsapp",
+        "type": "string",
+        "title": "WhatsApp number"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "description": "Without the @, e.g. grisend",
+        "name": "instagram",
+        "type": "string",
+        "title": "Instagram username"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "email",
+        "type": "string"
+      }
+    ],
+    "name": "contact",
+    "type": "document",
+    "title": "Contact Info"
+  }
+]
